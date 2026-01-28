@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="header">
+    <h1>Казанцева Елизавета Группа P3222 Вариант 346230</h1>
+</div>
+
+<div class="container">
+    <div class="left-section">
+        <img src="grafik.png" alt="Описание изображения" class="image">
+    </div>
+
+    <div class="right-section">
+        <form id="coordinateForm">
+            <label for="xInput">Координата X (-3...3):</label>
+            <input type="text" id="xInput" maxlength="6" pattern="^(-?[0-3]|[0-3])$" title="Введите целое число от -3 до 3">
+            <br><br>
+
+            <label>Координата Y:</label><br>
+            <input type="radio" id="y-2" name="y" value="-2" required>
+            <label for="y-2">-2</label><br>
+            <input type="radio" id="y-1_5" name="y" value="-1.5">
+            <label for="y-1_5">-1.5</label><br>
+            <input type="radio" id="y-1" name="y" value="-1">
+            <label for="y-1">-1</label><br>
+            <input type="radio" id="y-0_5" name="y" value="-0.5">
+            <label for="y-0_5">-0.5</label><br>
+            <input type="radio" id="y0" name="y" value="0">
+            <label for="y0">0</label><br>
+            <input type="radio" id="y0_5" name="y" value="0.5">
+            <label for="y0_5">0.5</label><br>
+            <input type="radio" id="y1" name="y" value="1">
+            <label for="y1">1</label><br>
+            <input type="radio" id="y1_5" name="y" value="1.5">
+            <label for="y1_5">1.5</label><br>
+            <input type="radio" id="y2" name="y" value="2">
+            <label for="y2">2</label><br><br>
+
+            <input type="hidden" id="rValue" name="r" required>
+            <span id="selectedR" class="selected-value">Параметр R: </span>
+            <br><br>
+            <div class="rButtons">
+                <button type="button" class="rButton" value="1" onclick="selectR(1)">1</button>
+                <button type="button" class="rButton" value="1.5" onclick="selectR(1.5)">1.5</button>
+                <button type="button" class="rButton" value="2" onclick="selectR(2)">2</button>
+                <button type="button" class="rButton" value="2.5" onclick="selectR(2.5)">2.5</button>
+                <button type="button" class="rButton" value="3" onclick="selectR(3)">3</button>
+            </div>
+
+            <br><br>
+
+            <div id="error-message" class="error-message"></div>
+            <button class="form-action" id="formSubmit" type="submit">Ввод</button>
+        </form>
+
+        <div id="responseContainer">
+            <h4>Ответ от сервера: <span id="responseText"></span> </h4>
+        </div>
+
+        <table id="resultTable">
+            <thead>
+            <tr>
+                <th>X</th>
+                <th>Y</th>
+                <th>R</th>
+                <th>Результат</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Результаты будут добавлены сюда -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
